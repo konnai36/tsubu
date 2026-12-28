@@ -4,8 +4,8 @@ import path from 'node:path';
 import { ROOT, build } from './build.mjs';
 build();
 const files = new Map([
-  ['/', ['index.html', 'text/html; charset=utf-8']],
-  ['/index.html', ['index.html', 'text/html; charset=utf-8']],
+  ['/', ['deploy.html', 'text/html; charset=utf-8']],
+  ['/index.html', ['deploy.html', 'text/html; charset=utf-8']],
   ['/deploy.js', ['deploy.js', 'text/javascript; charset=utf-8']],
   ['/wallet.js', ['wallet.js', 'text/javascript; charset=utf-8']],
   ['/tsubu-bytecode.js', ['tsubu-bytecode.js', 'text/javascript; charset=utf-8']],

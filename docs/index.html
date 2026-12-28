@@ -1,47 +1,86 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TSUBU | テストネット発行</title>
-<style>
-:root{color-scheme:light;--ink:#16273f;--muted:#52657b;--mint:#6ee4c2;--line:#dce4ea;--bg:#f4f7f9}*{box-sizing:border-box}
-body{margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:760px;margin:0 auto;padding:32px 20px 60px}header{display:flex;align-items:center;gap:14px;margin-bottom:24px}.mark{width:46px;height:46px;border-radius:50%;background:#16273f;display:grid;place-items:center;color:#6ee4c2;font-size:22px;font-weight:900;letter-spacing:-4px;padding-right:4px}h1{font-size:26px;margin:0;letter-spacing:.04em}h2{font-size:18px;margin:0 0 14px}
-section{background:white;border:1px solid var(--line);border-radius:15px;padding:22px;margin:14px 0}p{margin:0 0 14px}.sub{font-size:14px;color:var(--muted)}.spec{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}.number{font-size:clamp(24px,4vw,34px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}.badge{background:#e1f8f1;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
-label{display:block;font-size:14px;font-weight:650;margin:12px 0 5px}input{width:100%;border:1px solid #a9b9c6;border-radius:8px;padding:11px;font:14px ui-monospace,monospace;background:#fff;color:var(--ink)}
-button{font:inherit;font-weight:650;min-height:46px;background:var(--ink);color:white;border:0;border-radius:8px;padding:10px 18px;cursor:pointer}button.secondary{background:white;color:var(--ink);border:1px solid #a9b9c6}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #19b58d;outline-offset:3px}
-.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.warning{border-left:4px solid #ba7c22;background:#fff8ec;border-radius:7px;padding:12px 14px;font-size:14px}.mono{overflow-wrap:anywhere;font:14px ui-monospace,monospace}.status{white-space:pre-wrap;overflow-wrap:anywhere;min-height:24px}.output{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}a{color:#125b83}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1d2d">
+  <meta name="description" content="TSUBU — 感謝を、一粒ずつ。実験用コミュニティトークンの公式ダッシュボード。">
+  <title>TSUBU — Official Dashboard</title>
+  <link rel="icon" href="./assets/tsubu-logo.png" type="image/png">
+  <link rel="stylesheet" href="./dashboard.css">
+  <script type="module" src="./dashboard.js"></script>
 </head>
 <body>
-<main>
-  <header><div class="mark" aria-hidden="true">•••</div><div><h1>TSUBU</h1><div class="sub">テストネット発行</div></div><span class="badge">Sepolia のみ</span></header>
-  <section>
-    <div class="spec"><div><div class="sub">発行総量</div><div class="number">100,000,000</div><div class="sub">TSUBU</div></div><div><div class="sub">顧問への月例お礼（運用案）</div><div class="number">20</div><div class="sub">TSUBU / 人</div></div></div>
-    <div class="warning">実験用のトークンです。金銭的価値は保証せず、本番Ethereumでは発行しません。秘密鍵やシードフレーズは入力不要です。発行にはSepolia ETH（テスト用ガス代）が必要です。</div>
-  </section>
-  <section>
-    <h2>1. ウォレット接続</h2>
-    <div id="wallet" class="mono" role="status">未接続</div>
-    <div class="buttons"><button id="connect" type="button">ウォレット接続</button><button class="secondary" id="switch" type="button" disabled>Sepoliaに切り替え</button></div>
-    <p id="network" class="sub" style="margin-top:12px">ネットワーク未確認</p>
-  </section>
-  <section>
-    <h2>2. 発行先と署名</h2>
-    <label for="treasury">発行先（全量を受け取るウォレット）</label>
-    <input id="treasury" placeholder="0x…" autocomplete="off" spellcheck="false">
-    <p class="sub" style="margin-top:8px">受取先を確認してください。署名すると新規コントラクトが発行されます。</p>
-    <div class="buttons"><button id="deploy" type="button" disabled>1億TSUBUを発行する</button></div>
-    <p id="status" class="status" role="status" aria-live="polite" style="margin-top:12px"></p>
-  </section>
-  <section>
-    <h2>3. 発行結果を確認</h2>
-    <label for="hash">トランザクションハッシュ</label><input id="hash" placeholder="0x…" autocomplete="off" spellcheck="false">
-    <div class="buttons"><button class="secondary" id="check" type="button">結果を確認</button></div>
-    <div class="output"><div id="result" class="status" role="status" aria-live="polite">未確認</div><p id="explorer"></p><button id="watch" type="button" class="secondary" disabled>ウォレットにTSUBUを追加</button></div>
-  </section>
-</main>
-<script type="module" src="./deploy.js"></script>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="wordmark" href="./" aria-label="TSUBU ホーム"><img src="./assets/tsubu-logo.png" alt="" width="38" height="38">TSUBU</a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#overview">概要</a><a href="#wallet">残高</a><a href="#activity">履歴</a>
+      </nav>
+      <a class="network" href="https://sepolia.etherscan.io/token/0x658949C36dc46db2be0b25404ce98dF265bAEe57" target="_blank" rel="noopener noreferrer"><span class="dot"></span> Sepolia Testnet <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="overview" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">COMMUNITY TOKEN / ERC-20</p>
+        <h1 id="hero-title">感謝を、<br><span>一粒ずつ。</span></h1>
+        <p class="lead">小さな一粒から、価値がつながる。<br>仲間の貢献に感謝を届ける、TSUBU。</p>
+        <div class="action-row">
+          <a href="#wallet" class="button primary">残高を確認 <span aria-hidden="true">↘</span></a>
+          <a class="button outline" href="https://sepolia.etherscan.io/tx/0x1ea5b804bd3924660239c3c607db5ed3ed0b5f67d13e5619c1bf9b4da56f5161" target="_blank" rel="noopener noreferrer">発行記録を見る ↗</a>
+        </div>
+      </div>
+      <div class="brand-panel"><img src="./assets/tsubu-logo.png" alt="TSUBUの公式ロゴ" width="1254" height="1254"><div class="brand-label">EST. 2026 <span>ETHEREUM SEPOLIA</span></div></div>
+    </section>
+    <section class="metrics" aria-label="トークン情報">
+      <article class="metric supply">
+        <div class="metric-top"><h2>総供給量</h2><span id="live-status" class="status snapshot" role="status"><span class="dot"></span> 発行時の記録</span></div>
+        <div class="amount"><span id="supply">100,000,000</span><span class="unit">TSUBU</span></div>
+        <div class="metric-bottom"><span id="supply-detail">発行記録に基づく表示</span><button type="button" class="plain" id="refresh">更新 ↻</button></div>
+      </article>
+      <article class="metric"><h2>特別顧問へのお礼</h2><div class="amount">20<span class="unit">TSUBU / 月</span></div><p>1人あたりの予定配布量</p></article>
+      <article class="metric"><h2>発行日</h2><div class="amount date">2026.12.28</div><p>固定供給量・追加発行なし</p></article>
+    </section>
+    <section class="notice" aria-label="実験用トークンについて"><span class="notice-icon" aria-hidden="true">ⓘ</span><p><strong>実験用トークンです。</strong> 現在は公開テストネット上で運用しており、金銭的価値・換金性はありません。給与や投資商品ではありません。</p></section>
+    <div class="section-heading"><h2>ウォレットとコントラクト</h2><span>WALLET &amp; CONTRACT</span></div>
+    <div class="details">
+      <section class="panel wallet" id="wallet" aria-labelledby="wallet-title">
+        <h3 id="wallet-title">ウォレット残高</h3>
+        <p class="muted">公開アドレスでTSUBUの保有量を確認できます。</p>
+        <div class="balance"><span id="balance">—</span> <span class="unit">TSUBU</span></div>
+        <form id="balance-form">
+          <label for="wallet-address">ウォレットアドレス</label>
+          <div class="input-row"><input id="wallet-address" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" required maxlength="42"><button class="button primary" type="submit">照会</button></div>
+        </form>
+        <button type="button" id="connect" class="button outline connect">MetaMaskでアドレスを取得</button>
+        <p id="wallet-status" class="small muted" role="status">読み取り専用・署名や送金は行いません。</p>
+      </section>
+      <section class="panel contract" aria-labelledby="contract-title">
+        <h3 id="contract-title">公式コントラクト</h3>
+        <div class="addressbox"><span class="caption">CONTRACT ADDRESS</span><code id="contract-address">0x658949C36dc46db2be0b25404ce98dF265bAEe57</code><button id="copy-address" type="button" class="plain">コピー</button></div>
+        <dl class="specs">
+          <div><dt>ネットワーク</dt><dd>Ethereum Sepolia</dd></div>
+          <div><dt>トークン規格</dt><dd>ERC-20</dd></div>
+          <div><dt>チェーンID</dt><dd>11155111</dd></div>
+          <div><dt>小数点以下</dt><dd>18桁</dd></div>
+        </dl>
+        <a class="arrow-link" href="https://sepolia.etherscan.io/token/0x658949C36dc46db2be0b25404ce98dF265bAEe57" target="_blank" rel="noopener noreferrer">Etherscanで確認 ↗</a>
+      </section>
+    </div>
+    <section class="activity" id="activity" aria-labelledby="activity-title">
+      <div class="section-heading"><h2 id="activity-title">トランザクション</h2><a class="arrow-link" href="https://sepolia.etherscan.io/token/0x658949C36dc46db2be0b25404ce98dF265bAEe57" target="_blank" rel="noopener noreferrer">全履歴を見る ↗</a></div>
+      <div class="panel activity-panel">
+        <div class="activity-header"><div><h3>最近の送金</h3><p class="small muted" id="activity-status" role="status">チェーンへ接続中…</p></div></div>
+        <div class="table-scroll"><table>
+          <thead><tr><th scope="col">種類</th><th scope="col">送信元</th><th scope="col">受取先</th><th scope="col" class="right">数量</th><th scope="col">取引</th></tr></thead>
+          <tbody id="transfer-rows"><tr><td colspan="5" class="empty">最新の取引を取得しています。</td></tr></tbody>
+        </table></div>
+        <a class="issuance" href="https://sepolia.etherscan.io/tx/0x1ea5b804bd3924660239c3c607db5ed3ed0b5f67d13e5619c1bf9b4da56f5161" target="_blank" rel="noopener noreferrer"><span class="mint-icon" aria-hidden="true">+</span><div><strong>初回発行</strong><span class="small muted">2026.12.28 / Block 12,429,974</span></div><span class="issuance-amount">100,000,000 <small>TSUBU</small> ↗</span></a>
+      </div>
+    </section>
+    <noscript><p class="notice">残高照会・最新の送金履歴の取得にはJavaScriptが必要です。発行情報は上記のEtherscanリンクから確認できます。</p></noscript>
+  </main>
+  <footer class="wrap footer"><span>TSUBU © 2026</span><span>Small units, shared value.</span><a href="https://github.com/konnai36/tsubu" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
 </body>
 </html>
