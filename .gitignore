@@ -1,0 +1,7 @@
+node_modules/
+artifacts/
+.tsubu-local/
+.env
+.env.*
+!.env.example
+*.log

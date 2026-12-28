@@ -1,0 +1,13 @@
+{
+  "network": "local-ganache",
+  "localOnly": true,
+  "chainId": "31337",
+  "contractAddress": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+  "treasury": "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+  "transactionHash": "0x42fa2701f27f63b183d821417ddba8e2b58421635004356ce4b6c86d85690b08",
+  "blockNumber": 1,
+  "status": "issued",
+  "totalSupply": "100000000.0",
+  "treasuryBalance": "100000000.0",
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang"
+}
