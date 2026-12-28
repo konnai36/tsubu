@@ -1,0 +1,18 @@
+{
+  "network": "Ethereum Sepolia",
+  "chainId": 11155111,
+  "contractAddress": "0x658949C36dc46db2be0b25404ce98dF265bAEe57",
+  "transactionHash": "0x1ea5b804bd3924660239c3c607db5ed3ed0b5f67d13e5619c1bf9b4da56f5161",
+  "blockNumber": 12429974,
+  "status": "confirmed",
+  "name": "TSUBU",
+  "symbol": "TSUBU",
+  "decimals": 18,
+  "totalSupply": "100000000.0",
+  "recipientBalance": "100000000.0",
+  "gasUsed": "3534763",
+  "gasFee": "0.000006364358455315",
+  "runtimeBytecodeHash": "0xca7c3426287884be23a87bd09f1f0b52a8e60480093447bfdd65cd030d47202b",
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "issuedDateJST": "2026-12-28"
+}
